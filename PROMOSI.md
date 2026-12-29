@@ -45,3 +45,12 @@ Kategori: Bisnis / Keuangan / Kalkulator. URL: https://global-business-tools.pag
 - Draft: SIAP. Posting: BELUM — butuh akun resmi Founder + izin komunitas.
 - Target awal yang aman: 1 komunitas UMKM/online seller Indonesia dan
   1 komunitas small business internasional, posting manual, pantau Analytics.
+
+## Update 2026-12-29 — 20 bahasa, 162 mata uang, 30 hari gratis
+Periode gratis penuh 29 Des 2026–28 Jan 2027: 7 kalkulator bisnis gratis,
+20 bahasa, 162 mata uang (simbol saja, tanpa konversi), tanpa iklan/paywall/login.
+Draft EN: "Free business calculators in 20 languages with 162 currencies —
+profit, pricing, marketplace fees, food cost and break-even. No sign-up, no ads."
+Draft ID: "Kalkulator bisnis gratis 20 bahasa & 162 mata uang — profit, harga,
+biaya marketplace, food cost, titik impas. Tanpa daftar, tanpa iklan."
+Posting hanya manual oleh Founder di komunitas berizin; tanpa spam/bot.
