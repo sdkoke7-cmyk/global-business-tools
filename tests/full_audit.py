@@ -226,6 +226,13 @@ if re.search(r"(?i)buy now|add to cart|checkout", home): err("homepage fake buy 
 for (lang,slug),(p,html,parser) in pages.items():
     if re.search(r'href="[^"]*(checkout|cart|buy)[^"]*"', html): err(f"{lang}/{slug}: fake buy link")
 
+
+# larangan kata "gratis/free" + padanan semua bahasa di teks publik (Sdk)
+FREE_WORDS=[r"\bfree\b",r"gratis",r"percuma",r"gratuit",r"kostenlos",r"مجاني",r"मुफ़्त",r"無料",r"免费",r"무료",r"miễn phí",r"ฟรี(?!แลนซ์)",r"bezpłatn",r"ücretsiz",r"бесплат",r"безкоштовн"]
+for (lang,slug),(p,html,parser) in pages.items():
+    for pat in FREE_WORDS:
+        if re.search(pat,html,re.I): err(f"{lang}/{slug}: free-word {pat} in public text")
+
 # SEO: sitemap/robots
 sm = (ROOT/"sitemap.xml").read_text()
 root_el = ET.fromstring(sm)
