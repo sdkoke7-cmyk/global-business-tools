@@ -23,6 +23,9 @@ class El {
       if (k.startsWith("data-")) this.dataset[k.slice(5).replace(/-(\w)/g, (_, c) => c.toUpperCase())] = v;
   }
   addEventListener(ev, fn) { (this.listeners[ev] ||= []).push(fn); }
+  appendChild(c) { this.children.push(c); return c; }
+  insertBefore(c) { this.children.unshift(c); return c; }
+  get firstChild() { return this.children[0] || null; }
   fire(ev, e = {}) { (this.listeners[ev] || []).forEach(fn => fn({ preventDefault() {}, ...e })); }
   setAttribute(k, v) { this.attrs[k] = v; }
   querySelectorAll(sel) { return queryAll(this._all || [], sel); }
@@ -36,6 +39,9 @@ function queryAll(els, sel) {
   if (sel === ".form-error") return els.filter(e => e.classList.contains("form-error"));
   if (sel === ".tool-card") return els.filter(e => e.classList.contains("tool-card"));
   if (sel === ".nav-toggle") return els.filter(e => e.classList.contains("nav-toggle"));
+  if (sel === "main") return els.filter(e => e.tagName === "MAIN");
+  if (sel.includes(",")) { const tags = sel.split(",").map(t => t.trim().toUpperCase());
+    return els.filter(e => tags.includes(e.tagName)); }
   const m = sel.match(/^label\[for="(.+)"\]$/);
   if (m) return els.filter(e => e.tagName === "LABEL" && e.attrs.for === m[1]);
   return [];
@@ -45,10 +51,10 @@ function parseAttrs(s) {
   while ((m = re.exec(s))) a[m[1]] = m[2] !== undefined ? m[2] : "";
   return a;
 }
-function buildPage(rel, lang) {
+function buildPage(rel, lang, preset = {}) {
   const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
   const els = [];
-  const main = new El("main"); main._all = els;
+  const main = new El("main"); main._all = els; els.push(main);
   // form
   const formM = html.match(/<form[^>]*data-calc="([^"]+)"[^>]*>/);
   let form = null;
@@ -81,12 +87,13 @@ function buildPage(rel, lang) {
   }
   if (form) form._all = els;
   const msgs = JSON.parse(html.match(/GBT_I18N=(\[.*?\]);/s)[1]);
-  const store = {};
+  const store = { ...preset };
   const document = {
     documentElement: { lang }, _els: els,
     querySelectorAll: sel => queryAll(els, sel),
     querySelector: sel => queryAll(els, sel)[0] || null,
     getElementById: id => els.find(e => e.id === id) || null,
+    createElement: tag => new El(tag),
   };
   const location = { pathname: lang === "en" ? "/" : `/${lang}/`, href: "", replaced: "",
     replace(u) { this.replaced = u; } };
@@ -96,7 +103,10 @@ function buildPage(rel, lang) {
   return { els, form, langSelect, nav, toggle, store, location, document,
     inputs: Object.fromEntries(els.filter(e => e.tagName === "INPUT" && e.name).map(e => [e.name, e])),
     outs: Object.fromEntries(els.filter(e => e.dataset.out).map(e => [e.dataset.out, e])),
-    error: els.find(e => e.classList.contains("form-error")) };
+    error: els.find(e => e.classList.contains("form-error")),
+    labels: els.filter(e => e.tagName === "LABEL" && e.attrs.for),
+    currencySelect: (() => { const picker = form && form.children.find(c => c.className === "currency-picker");
+      return picker ? picker.children.find(c => c.tagName === "SELECT") : null; })() };
 }
 const setVals = (page, vals) => { for (const [k, v] of Object.entries(vals)) page.inputs[k].value = String(v); };
 
@@ -199,5 +209,43 @@ p.toggle.fire("click");
 ok(p.nav.classList.contains("open") && p.toggle.attrs["aria-expanded"] === "true", "nav opens");
 p.toggle.fire("click");
 ok(!p.nav.classList.contains("open") && p.toggle.attrs["aria-expanded"] === "false", "nav closes");
+
+
+// --- Currency selector: symbol/format only, persisted, all calculators ---
+const changeCurrency = (page, code) => { page.currencySelect.value = code; page.currencySelect.fire("change"); };
+p = buildPage("profit-calculator/index.html", "en");
+ok(p.currencySelect, "currency selector injected on calculator page");
+ok(p.currencySelect.children.length === 20, `20 currencies, got ${p.currencySelect.children.length}`);
+ok(p.currencySelect.value === "USD", "en default USD");
+setVals(p, { price: 100, unitCost: 60, quantity: 10, fixedCosts: 0 }); p.form.fire("submit");
+ok(p.outs.profit.textContent.includes("$") && p.outs.profit.textContent.includes("400"), `USD profit ${p.outs.profit.textContent}`);
+for (const [code, sym] of [["IDR", "Rp"], ["JPY", "¥"], ["EUR", "€"]]) {
+  changeCurrency(p, code);
+  ok(p.store["gbt-currency"] === code, `${code} persisted`);
+  ok(p.outs.profit.textContent.includes(sym) && p.outs.profit.textContent.includes("400"),
+     `${code} profit reformatted, number unchanged: ${p.outs.profit.textContent}`);
+  ok(p.labels.every(l => !l.textContent.includes("$")), `${code} no $ left in labels`);
+  ok(p.labels.some(l => l.textContent.includes(sym)), `${code} symbol in labels`);
+  ok(Object.values(p.outs).every(o => !o.textContent.includes("$")), `${code} no $ left in results`);
+}
+changeCurrency(p, "USD");
+ok(p.labels.some(l => l.textContent.includes("($)")), "back to USD restores ($)");
+ok(p.outs.profit.textContent.includes("$400"), `USD restored ${p.outs.profit.textContent}`);
+// defaults by language + stored preference wins
+p = buildPage("id/profit-calculator/index.html", "id");
+ok(p.currencySelect.value === "IDR" && p.outs.profit.textContent.includes("Rp"), `id default IDR ${p.outs.profit.textContent}`);
+ok(p.labels.every(l => !l.textContent.includes("$")), "id labels no $ by default");
+p = buildPage("ja/profit-calculator/index.html", "ja");
+ok(p.currencySelect.value === "JPY" && /[¥￥]/.test(p.outs.profit.textContent), `ja default JPY ${p.outs.profit.textContent}`);
+p = buildPage("profit-calculator/index.html", "en", { "gbt-currency": "EUR" });
+ok(p.currencySelect.value === "EUR" && p.outs.profit.textContent.includes("€"), "stored EUR restored");
+// all 7 calculators switch to IDR: results + labels, no $
+for (const slug of CALC_PAGES) {
+  const page = buildPage(slug + "/index.html", "en");
+  changeCurrency(page, "IDR");
+  ok(Object.values(page.outs).some(o => o.textContent.includes("Rp")), `${slug} IDR in results`);
+  ok(page.labels.every(l => !l.textContent.includes("$")), `${slug} labels no $ after IDR`);
+  ok(Object.values(page.outs).every(o => !o.textContent.includes("$")), `${slug} results no $ after IDR`);
+}
 
 console.log(`DOM simulation passed: ${passed} assertions (70 calc pages, validation, selector, search, nav).`);

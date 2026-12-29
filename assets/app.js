@@ -59,14 +59,91 @@ if (typeof document !== "undefined") {
   const locale = LOCALES[document.documentElement.lang] || "en-US";
   const M = window.GBT_I18N || [];
   const msg = (i, vars) => (M[i] || "").replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+  // --- International currency selector: symbol/format only, NO exchange-rate
+  // conversion. Numbers and formulas never change; only how money is shown.
+  const CURRENCIES = [
+    ["IDR", "Rp", "Indonesian Rupiah"], ["USD", "$", "US Dollar"],
+    ["EUR", "€", "Euro"], ["JPY", "¥", "Japanese Yen"],
+    ["GBP", "£", "British Pound"], ["AUD", "A$", "Australian Dollar"],
+    ["CAD", "C$", "Canadian Dollar"], ["SGD", "S$", "Singapore Dollar"],
+    ["MYR", "RM", "Malaysian Ringgit"], ["THB", "฿", "Thai Baht"],
+    ["PHP", "₱", "Philippine Peso"], ["VND", "₫", "Vietnamese Dong"],
+    ["INR", "₹", "Indian Rupee"], ["CNY", "¥", "Chinese Yuan"],
+    ["KRW", "₩", "South Korean Won"], ["BRL", "R$", "Brazilian Real"],
+    ["MXN", "$", "Mexican Peso"], ["ZAR", "R", "South African Rand"],
+    ["AED", "د.إ", "UAE Dirham"], ["SAR", "ر.س", "Saudi Riyal"]
+  ];
+  const CURRENCY_LABEL = { en: "Currency", id: "Mata uang", es: "Moneda",
+    pt: "Moeda", fr: "Devise", de: "Währung", ar: "العملة", hi: "मुद्रा",
+    ja: "通貨", zh: "货币" };
+  const DEFAULT_CURRENCY = { en: "USD", id: "IDR", es: "EUR", pt: "EUR",
+    fr: "EUR", de: "EUR", ar: "AED", hi: "INR", ja: "JPY", zh: "CNY" };
+  const lang = document.documentElement.lang || "en";
+  let currency = DEFAULT_CURRENCY[lang] || "USD";
+  try {
+    const stored = localStorage.getItem("gbt-currency");
+    if (stored && CURRENCIES.some(([code]) => code === stored)) currency = stored;
+  } catch (e) {}
+  const currencySymbol = () =>
+    (CURRENCIES.find(([code]) => code === currency) || CURRENCIES[1])[1];
   const money = (n) => new Intl.NumberFormat(locale, {
-    style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(n);
+    style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 2 }).format(n);
   const pct = (n) => new Intl.NumberFormat(locale, { style: "percent",
     minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n / 100);
   const num = (n) => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(n);
   const formats = { money, pct, num };
 
-  document.querySelectorAll("form[data-calc]").forEach((form) => {
+  const calcForms = document.querySelectorAll("form[data-calc]");
+  const rerunAll = [];
+  // Remember original "$" texts (input labels, price examples) inside <main>
+  // so the symbol can be swapped for the chosen currency and back.
+  const symbolTexts = [];
+  if (calcForms.length) {
+    const main = document.querySelector("main") || document;
+    main.querySelectorAll("label, p, h2, h3, span, li, summary, a").forEach((el) => {
+      if (el.dataset && el.dataset.out) return;
+      if (el.children && el.children.length) return;
+      if (el.textContent && el.textContent.includes("$"))
+        symbolTexts.push([el, el.textContent]);
+    });
+  }
+  const applyCurrencySymbol = () => {
+    const symbol = currencySymbol();
+    const spaced = /[A-Za-z]$/.test(symbol) ? symbol + " " : symbol;
+    symbolTexts.forEach(([el, original]) => {
+      el.textContent = original.replace(/\$(?=\d)/g, spaced).replace(/\$/g, symbol);
+    });
+  };
+  if (calcForms.length) {
+    const picker = document.createElement("label");
+    picker.className = "currency-picker";
+    const caption = document.createElement("span");
+    caption.textContent = "💱 " + (CURRENCY_LABEL[lang] || CURRENCY_LABEL.en);
+    const select = document.createElement("select");
+    select.id = "currency-select";
+    select.setAttribute("aria-label", CURRENCY_LABEL[lang] || CURRENCY_LABEL.en);
+    CURRENCIES.forEach(([code, symbol, name]) => {
+      const opt = document.createElement("option");
+      opt.value = code;
+      opt.textContent = `${code} ${symbol} — ${name}`;
+      if (code === currency) opt.selected = true;
+      select.appendChild(opt);
+    });
+    select.value = currency;
+    select.addEventListener("change", () => {
+      currency = select.value;
+      try { localStorage.setItem("gbt-currency", currency); } catch (e) {}
+      applyCurrencySymbol();
+      rerunAll.forEach((run) => run());
+    });
+    picker.appendChild(caption);
+    picker.appendChild(select);
+    const firstForm = calcForms[0];
+    firstForm.insertBefore(picker, firstForm.firstChild || null);
+    applyCurrencySymbol();
+  }
+
+  calcForms.forEach((form) => {
     const name = form.dataset.calc;
     const errorBox = form.querySelector(".form-error");
     const run = () => {
@@ -101,6 +178,7 @@ if (typeof document !== "undefined") {
     };
     form.addEventListener("input", run);
     form.addEventListener("submit", (e) => { e.preventDefault(); run(); });
+    rerunAll.push(run);
     run();
   });
 
