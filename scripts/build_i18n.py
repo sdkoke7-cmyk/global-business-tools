@@ -97,6 +97,10 @@ def transform(src, lang, slug, d):
             return '>' + lead + html.escape(t) + trail + '<'
         # avoid script/style bodies: they contain no >text< with dict keys except ld handled; app.js is external
         s = re.sub(r'>([^<>]+)<', text_repl, s)
+    # brand name is never translated (logo text nodes translate word-by-word)
+    s = re.sub(r'<a class="logo" href="[^"]*">.*?</a>',
+               lambda m: '<a class="logo" href="' + ('./' if slug == '' else '../') +
+                         '">Global<span>Business</span>Tools</a>', s, count=1)
     # language selector before nav toggle
     s = s.replace('<button class="nav-toggle"', selector(lang, slug) + '<button class="nav-toggle"', 1)
     # i18n messages before app.js

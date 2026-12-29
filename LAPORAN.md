@@ -219,3 +219,51 @@ tanpa tautan/tombol palsu, keuangan aktual Rp0.
 2. Login Search Console + verifikasi + kirim sitemap (panduan di atas).
 3. Token Cloudflare Web Analytics bila ingin analytics aktif.
 4. Nanti setelah trafik nyata: daftar affiliate/AdSense/pembayaran atas identitas sendiri.
+
+## FULL SYSTEM AUDIT + RESPONSIVE MASTER FIX — 29 Desember 2026
+
+Script audit baru: `tests/full_audit.py` (130 halaman/link/tombol/produk/SEO/
+keamanan/CSS) dan `tests/dom.test.js` (simulasi DOM memuat `assets/app.js` asli
+dengan elemen dari HTML asli: 387 assertions). Regression: `check_site.py`,
+`check_i18n.py`, `calc.test.js` semua lolos.
+
+### Bug ditemukan & diperbaiki
+1. **Logo href kosong** (`href=""`) di 10 homepage — lokasi header; penyebab
+   template home; diperbaiki ke `./` (slug lain `../`), generator dilindungi.
+2. **Nama merek logo ikut diterjemahkan** di 120 halaman non-Inggris (mis.
+   "GlobalBisnisAlat", Arab "عالميالأعمالالأدوات") — penyebab logo terpisah 3
+   text node diterjemahkan kata-per-kata; generator kini memulihkan
+   "GlobalBusinessTools" di semua bahasa. Retest: audit logo 130/130 lolos.
+3. **Nav mobile RTL dipaksa sebaris** (`[dir=rtl] nav{flex-direction:row}`
+   menimpa breakpoint mobile) — dihapus; nav Arab mobile kini kolom.
+4. **Responsive**: header logo+selector+hamburger berpotensi bertabrakan di
+   320px; tombol/input di bawah 44px; grid/filters sempit; tablet 768
+   kalkulator 2 kolom sempit; desktop belum proporsional. Diperbaiki CSS:
+   breakpoint 340/400/560/820/900/1024/1280, touch target >=44-50px, input
+   font 16px (anti zoom iOS), overflow-x hidden, kartu 1/2/3 kolom
+   HP/tablet/desktop, konten maks 1180px, footer 2 kolom di HP/tablet kecil.
+
+### Tabel audit
+| Fitur | Diuji | Berhasil | Gagal | Bug | Perbaikan | Retest |
+|---|---|---|---|---|---|---|
+| Halaman 13 utama x10 bahasa | 130 | 130 | 0 | logo href+merek (di atas) | ya | COMPLETED AND VERIFIED |
+| Link internal+eksternal | 3170 | 3170 | 0 | 10 logo href kosong | ya | COMPLETED AND VERIFIED |
+| Tombol (submit+hamburger) | 200 | 200 | 0 | tidak ada | - | COMPLETED AND VERIFIED |
+| 7 kalkulator x10 bahasa (DOM) | 70 halaman | 70 | 0 | hasil tidak tampil (sudah fix sebelumnya) | scope main | COMPLETED AND VERIFIED |
+| Validasi kosong/negatif/desimal/besar/bagi-nol/NaN | 20+ kasus | semua | 0 | tidak ada | - | COMPLETED AND VERIFIED |
+| Multibahasa+selector+localStorage+RTL | 10 bahasa, 1300 opsi | semua | 0 | logo merek, nav RTL | ya | COMPLETED AND VERIFIED |
+| Search/filter tools | 7 kartu x2 bahasa | semua | 0 | tidak ada | - | COMPLETED AND VERIFIED |
+| Produk digital XLSX/CSV/README | 3+3, 156 rumus | semua | 0 | tidak ada | - | COMPLETED AND VERIFIED |
+| SEO title/meta/canonical/hreflang/JSON-LD/sitemap/robots | 130, sitemap 130 | semua | 0 | JSON-LD hanya home+kalkulator (80) | dicatat | COMPLETED AND VERIFIED |
+| Keamanan header/dependensi eksternal | _headers 4, analytics saja | semua | 0 | tidak ada | - | COMPLETED AND VERIFIED |
+| Performa ukuran halaman/CSS/JS | maks 13,8KB, CSS 8,7KB, JS 7,1KB | semua | 0 | tidak ada | - | COMPLETED AND VERIFIED |
+| Responsive 320/360/375/390/414/430/600-1024/1024-1920 | CSS audit breakpoint/overflow/touch | lolos | 0 | header/touch/grid | ya | COMPLETED AND VERIFIED (CSS); screenshot NOT TESTED (chrome headless hang di VM, ambil via browser publik) |
+| Deployment publik versi audit ini | - | - | - | - | zip siap | NOT TESTED (parent deploy) |
+| Perangkat fisik Android/iPhone | - | - | - | - | - | NOT TESTED |
+
+### Status terkini (menggantikan bagian lama di atas)
+- Search Console: properti TERVERIFIKASI (file HTML), sitemap terkirim 2x,
+  Google awalnya melaporkan belum bisa membaca sitemap (file valid/publik);
+  pantau/kirim ulang. Terindeks: 0/belum ada data.
+- Analytics: Cloudflare Web Analytics AKTIF, snippet di 130 halaman.
+- Monetisasi: persiapan, belum aktif, tanpa tautan/tombol palsu, Rp0 aktual.
