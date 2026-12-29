@@ -257,7 +257,7 @@
  "We build free, focused calculators for the questions that decide whether a business survives: Am I actually making a profit? What price protects my margin? What will the marketplace really pay me? How much must I sell to break even? Each tool shows its formula and a worked example, because understanding the number matters as much as the number itself.",
  "We cannot provide individual financial, tax or legal advice. For decisions with major consequences, consult a qualified professional in your country.",
  "We may update these terms as the site grows. Continued use of the site means you accept the current version.",
- "We may use privacy-respecting, aggregate analytics to understand which calculators are used, so we can improve them. If analytics are enabled, they will not be used to identify individual visitors.",
+ "We use Cloudflare Web Analytics, a privacy-respecting aggregate analytics service, to understand which calculators are used so we can improve them. It does not use cookies and is not used to identify individual visitors.",
  "We test our formulas carefully, but marketplace fees, tax rules and costs change. Fee percentages in our tools are editable precisely because you must confirm current rates with your marketplace or provider.",
  "What counts as a fixed cost?",
  "What food cost percentage should I target?",

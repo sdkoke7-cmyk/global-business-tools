@@ -267,3 +267,54 @@ dengan elemen dari HTML asli: 387 assertions). Regression: `check_site.py`,
   pantau/kirim ulang. Terindeks: 0/belum ada data.
 - Analytics: Cloudflare Web Analytics AKTIF, snippet di 130 halaman.
 - Monetisasi: persiapan, belum aktif, tanpa tautan/tombol palsu, Rp0 aktual.
+
+## GOOGLE GROWTH + ADSENSE READINESS — 29 Desember 2026 (FREE FIRST)
+
+### Audit indexing (apa adanya)
+- Pencarian `site:global-business-tools.pages.dev`: **0 hasil** — belum ada
+  halaman terindeks yang terdeteksi (online ≠ terindeks). Homepage + 7
+  kalkulator + 130 URL bahasa: BELUM TERINDEKS terverifikasi.
+- Sitemap publik valid (HTTP 200, application/xml, 130 URL, hreflang),
+  robots.txt Allow:/ + sitemap. GSC terverifikasi; sitemap terkirim, Google
+  awalnya gagal membaca — pantau/kirim ulang di GSC (butuh sesi pemilik).
+- Tayangan/klik/kata kunci GSC: BELUM TERUKUR (properti baru, 0 data).
+  Pengunjung Analytics: BELUM TERUKUR di laporan ini (cek dashboard pemilik).
+
+### Optimasi dilakukan (aman, tanpa spam/stuffing)
+1. JSON-LD dilengkapi ke 130/130 halaman (tools/about/contact/privacy/terms
+   sebelumnya kosong) — CollectionPage/AboutPage/ContactPage/WebPage,
+   URL+inLanguage per bahasa via generator.
+2. Sitemap ditambah `<lastmod>2026-12-29</lastmod>` 130 URL.
+3. Slot iklan yang tadinya placeholder terlihat kini `aside.ad-slot[hidden]`
+   (struktur siap, tidak mengganggu UX, TANPA kode iklan) di 130 halaman.
+4. Privacy Policy diperbarui jujur: Cloudflare Web Analytics aktif, agregat,
+   tanpa cookie; iklan masa depan (cookie Google) + opt-out sudah dijelaskan.
+   Diterjemahkan 9 bahasa, 0 string bocor.
+5. Regression: full_audit PASSED (JSON-LD 130), check_site/i18n/calc/DOM lolos.
+
+### Checklist AdSense Readiness (tidak ada jaminan diterima)
+SIAP: navigasi jelas; About/Contact/Privacy/Terms lengkap 10 bahasa; konten
+orisinal + FAQ tiap kalkulator; responsif/cepat (halaman maks ~13,9KB);
+HTML mudah dirayapi; HTTPS + security headers/CSP; sitemap/robots/hreflang;
+slot iklan fleksibel tersembunyi siap diaktifkan; kalkulator gratis tanpa
+login/paywall/pop-up.
+BELUM SIAP: trafik/pengguna nyata & indexing Google (0 terdeteksi) — ini
+syarat praktis terpenting sebelum daftar; domain kustom (opsional, berbayar,
+butuh persetujuan Founder — subdomain pages.dev bisa didaftarkan tetapi
+domain sendiri umumnya lebih kuat untuk kepercayaan).
+SETELAH AKUN ADSENSE DIBUAT (Founder): pasang kode verifikasi di <head>
+semua halaman (titik pasang: sebelum </head>, generator i18n), aktifkan
+slot `aside.ad-slot` (hapus hidden, isi unit iklan), publikasikan
+`ads.txt` di root berisi baris resmi dari akun (JANGAN ID palsu — belum
+dibuat sekarang), perbarui CSP untuk domain iklan Google, lengkapi
+identitas/pembayaran AdSense oleh Founder.
+
+### Promosi
+`PROMOSI.md`: draft postingan EN+ID, deskripsi direktori, ide konten organik
+SIAP. Posting BELUM dilakukan — butuh akun resmi Founder + komunitas yang
+mengizinkan. Tanpa bot/spam/traffic palsu/backlink berbayar.
+
+### Butuh Founder
+1. Login GSC berkala: pantau sitemap/indexing, minta indexing URL utama.
+2. Posting promosi manual dari akun sendiri (draft siap).
+3. Nanti, setelah trafik nyata: keputusan daftar AdSense + domain kustom.

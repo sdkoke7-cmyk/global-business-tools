@@ -130,7 +130,7 @@ def main():
         for lang in LANGS:
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(l,slug)}"/>' for l in LANGS)
             alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{url("en",slug)}"/>'
-            entries.append(f"<url><loc>{url(lang,slug)}</loc>{alts}</url>")
+            entries.append(f"<url><loc>{url(lang,slug)}</loc><lastmod>2026-12-29</lastmod>{alts}</url>")
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(entries) + "\n</urlset>\n")

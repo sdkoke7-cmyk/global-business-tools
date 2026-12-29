@@ -44,6 +44,7 @@ form.calc{background:var(--surface);border:1px solid var(--border);border-radius
 .formula{background:#eef3fd;border-left:4px solid var(--brand);border-radius:8px;padding:16px 20px;font-family:ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
 details{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:12px}
 summary{font-weight:700;cursor:pointer}
+.ad-slot[hidden]{display:none!important}
 .ad-slot{border:2px dashed var(--border);border-radius:var(--radius);padding:22px;text-align:center;color:var(--muted);background:#fbfcfe;margin:36px 0;font-size:.9rem}
 footer.site{background:#0d1b30;color:#c6d4ea;padding:48px 0 32px;margin-top:24px}
 footer.site a{color:#fff}
