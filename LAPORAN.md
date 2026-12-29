@@ -337,3 +337,6 @@ mengizinkan. Tanpa bot/spam/traffic palsu/backlink berbayar.
   ditambah agar tidak ada halaman tipis/duplikat sebelum indexing berjalan.
 - Tes: check_i18n 260/0 bocor, check_site 260, DOM 815 assertions (140 halaman
   kalkulator, pencarian mata uang/bahasa), full_audit PASSED, calc lolos.
+- Kata "gratis/free" + padanan 20 bahasa dihapus dari seluruh teks publik
+  (judul/heading/meta/FAQ/footer), diganti frasa netral; audit memverifikasi
+  0 kemunculan di 260 halaman. Fungsi tetap tanpa biaya, tanpa iklan/paywall.
