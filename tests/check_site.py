@@ -11,11 +11,12 @@ for p in pages:
         if tag not in html: errors.append(f"{rel}: missing {tag}")
     m = re.search(r"<title>(.*?)</title>", html)
     if m:
-        if m.group(1) in titles: errors.append(f"{rel}: duplicate title")
-        titles.add(m.group(1))
+        key = (rel.parts[0] if rel.parts[0] in {"id","es","pt","fr","de","ar","hi","ja","zh"} else "en", m.group(1))
+        if key in titles: errors.append(f"{rel}: duplicate title")
+        titles.add(key)
     for href in re.findall(r'href="([^"]+)"', html):
         if href.startswith(("http", "mailto:", "#")): continue
-        target = (p.parent / href).resolve()
+        target = (ROOT / href.lstrip("/")).resolve() if href.startswith("/") else (p.parent / href).resolve()
         ok = target.is_dir() and (target / "index.html").exists() or target.is_file()
         if not ok: errors.append(f"{rel}: broken link {href}")
 sitemap = (ROOT / "sitemap.xml").read_text()

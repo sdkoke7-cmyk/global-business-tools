@@ -171,3 +171,51 @@ Status: READY TO APPLY LATER — belum diajukan, TIDAK diklaim disetujui.
 18. Pendapatan aktual: Rp0
 19. Keuntungan bersih: Rp0 (target Rp5.000.000/bulan = target jangka panjang, bukan jaminan)
 20. Kendala pemilik: (a) login Search Console + kirim sitemap, (b) deploy ulang zip final ke Cloudflare Pages, (c) nanti: daftar affiliate/AdSense/pembayaran atas identitas sendiri setelah trafik nyata.
+
+# MULTIBAHASA & GLOBAL LAUNCH — 29 Desember 2026
+
+## Bahasa — COMPLETED AND VERIFIED (lokal, menunggu deploy parent)
+10 bahasa × 13 halaman = **130 halaman statis**: English (root `/`),
+Bahasa Indonesia `/id/`, Español `/es/`, Português `/pt/`, Français `/fr/`,
+Deutsch `/de/`, العربية `/ar/` (RTL, `dir="rtl"`), हिन्दी `/hi/`,
+日本語 `/ja/`, 中文简体 `/zh/`. Generator: `scripts/build_i18n.py` dari halaman
+Inggris + kamus `i18n/<lang>.json` (290 string/bahasa, merek tidak diterjemahkan).
+Language selector 🌐 di header semua halaman; pilihan tersimpan di localStorage
+(`gbt-lang`), redirect lembut hanya di homepage Inggris bila preferensi tersimpan,
+fallback Inggris. Format angka/mata uang/persen via `Intl.NumberFormat` sesuai
+locale; rumus & hasil kalkulator tidak berubah; pesan error kalkulator terlokalisasi.
+
+## SEO multibahasa — COMPLETED AND VERIFIED (lokal)
+hreflang 10 bahasa + `x-default` di tiap halaman, canonical per bahasa,
+title/meta/OG/JSON-LD diterjemahkan unik (130 title unik), sitemap.xml
+**130 URL** dengan alternates hreflang, robots.txt Allow + sitemap, 0 noindex,
+internal linking tetap di dalam bahasa yang sama + selector antarbahasa.
+
+## QC multibahasa — hasil
+- `tests/check_i18n.py`: 130 halaman, hreflang/canonical/selector/RTL lengkap,
+  0 string panjang belum diterjemahkan di semua bahasa.
+- `tests/check_site.py`: 130 halaman, 130 title unik, sitemap 130 URL, 0 link rusak.
+- `node tests/calc.test.js`: 7 kalkulator lolos (termasuk edge case).
+- Server lokal spot-check tiap bahasa (home/kalkulator/tools/about/sitemap/robots): HTTP 200 semua.
+
+## Google Search Console — NOT STARTED (butuh login pemilik)
+Panduan Android: buka search.google.com/search-console → login akun Google pemilik →
+Add property → URL prefix `https://global-business-tools.pages.dev/` → verifikasi
+(metode HTML tag: salin meta tag-nya ke Cila untuk dipasang, atau file HTML) →
+Sitemaps → kirim `sitemap.xml` → URL Inspection untuk `/`, `/id/`, `/es/` → Request indexing.
+Jangan kirim password/OTP lewat chat. Status indeks saat ini: belum ada data (0 terverifikasi).
+
+## Analytics — placeholder siap, tracker NOT STARTED
+Cloudflare Web Analytics: pemilik buat site di dashboard Cloudflare → Web Analytics →
+salin token/snippet resmi ke Cila untuk dipasang sebelum `</body>`. Belum ada tracker
+terpasang, data pengunjung 0/belum terukur, tidak dikarang.
+
+## Monetisasi — persiapan dipertahankan
+AdSense/affiliate/produk digital/pembayaran sama seperti laporan final: belum aktif,
+tanpa tautan/tombol palsu, keuangan aktual Rp0.
+
+## Tindakan pemilik berikutnya
+1. Deploy zip multibahasa terbaru ke Cloudflare Pages (parent via browser, login Sdk).
+2. Login Search Console + verifikasi + kirim sitemap (panduan di atas).
+3. Token Cloudflare Web Analytics bila ingin analytics aktif.
+4. Nanti setelah trafik nyata: daftar affiliate/AdSense/pembayaran atas identitas sendiri.

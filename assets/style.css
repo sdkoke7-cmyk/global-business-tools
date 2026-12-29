@@ -62,3 +62,12 @@ footer.site a{color:#fff}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 img{max-width:100%;height:auto}.result-row .val{overflow-wrap:anywhere;min-width:0}.card,.field,form.calc,.results{min-width:0}.price{font-size:1.3rem;font-weight:800;color:var(--brand-dark)}.card ul{padding-left:20px;color:var(--muted)}
+
+/* Language selector + RTL */
+.lang-picker{display:flex;align-items:center;gap:6px;font-size:1rem}
+.lang-picker select{padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:.92rem;font-weight:600;color:var(--ink);max-width:170px;cursor:pointer}
+[dir="rtl"] .formula{direction:ltr;text-align:left}
+[dir="rtl"] .result-row .val{text-align:left}
+[dir="rtl"] .card ul{padding-right:20px;padding-left:0}
+[dir="rtl"] nav#site-nav{flex-direction:row}
+@media(max-width:820px){.lang-picker select{max-width:128px}.header-in{flex-wrap:wrap}}

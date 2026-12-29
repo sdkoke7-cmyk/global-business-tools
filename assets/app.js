@@ -54,10 +54,16 @@ const Calc = {
 if (typeof module !== "undefined" && module.exports) module.exports = Calc;
 
 if (typeof document !== "undefined") {
-  const money = (n) => new Intl.NumberFormat("en-US", {
+  const LOCALES = { en: "en-US", id: "id-ID", es: "es-ES", pt: "pt-BR", fr: "fr-FR",
+    de: "de-DE", ar: "ar-EG", hi: "hi-IN", ja: "ja-JP", zh: "zh-CN" };
+  const locale = LOCALES[document.documentElement.lang] || "en-US";
+  const M = window.GBT_I18N || [];
+  const msg = (i, vars) => (M[i] || "").replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+  const money = (n) => new Intl.NumberFormat(locale, {
     style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(n);
-  const pct = (n) => n.toFixed(2) + "%";
-  const num = (n) => new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(n);
+  const pct = (n) => new Intl.NumberFormat(locale, { style: "percent",
+    minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n / 100);
+  const num = (n) => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(n);
   const formats = { money, pct, num };
 
   document.querySelectorAll("form[data-calc]").forEach((form) => {
@@ -71,20 +77,20 @@ if (typeof document !== "undefined") {
         const min = input.dataset.min !== undefined ? Number(input.dataset.min) : 0;
         const max = input.dataset.max !== undefined ? Number(input.dataset.max) : Infinity;
         const label = form.querySelector(`label[for="${input.id}"]`)?.textContent || input.name;
-        if (!Number.isFinite(v)) error = `Please enter a valid number for "${label}".`;
-        else if (v < min) error = `"${label}" must be at least ${min}.`;
-        else if (v > max) error = `"${label}" must be at most ${max}.`;
+        if (!Number.isFinite(v)) error = msg(0, { label });
+        else if (v < min) error = msg(1, { label, min });
+        else if (v > max) error = msg(2, { label, max });
         values[input.name] = v;
       });
       if (!error && name === "breakEven" && values.price <= values.variableCost)
-        error = "Selling price must be higher than variable cost per unit, otherwise break-even is impossible.";
+        error = msg(3, {});
       if (!error && name === "foodCost" && values.portions <= 0)
-        error = "Portions must be greater than zero.";
+        error = msg(4, {});
       if (error) { errorBox.textContent = error; errorBox.hidden = false; return; }
       errorBox.hidden = true;
       const result = Calc[name](values);
       if (Object.values(result).some((v) => !Number.isFinite(v))) {
-        errorBox.textContent = "Those numbers are too large to calculate reliably. Please use smaller values.";
+        errorBox.textContent = msg(5, {});
         errorBox.hidden = false; return;
       }
       form.querySelectorAll("[data-out]").forEach((el) => {
@@ -127,3 +133,22 @@ if (typeof document !== "undefined") {
     toggle.setAttribute("aria-expanded", String(open));
   });
 }
+
+  // Language selector: persist choice, navigate to same page in chosen language
+  const langSelect = typeof document !== "undefined" ? document.getElementById("lang-select") : null;
+  if (langSelect) {
+    langSelect.addEventListener("change", () => {
+      const opt = langSelect.selectedOptions[0];
+      try { localStorage.setItem("gbt-lang", opt.value); } catch (e) {}
+      if (opt.dataset.url) location.href = opt.dataset.url;
+    });
+    // Gentle redirect: only on English homepage, only if a preference was stored
+    if (document.documentElement.lang === "en" && location.pathname === "/") {
+      let stored = null;
+      try { stored = localStorage.getItem("gbt-lang"); } catch (e) {}
+      if (stored && stored !== "en") {
+        const opt = [...langSelect.options].find((o) => o.value === stored);
+        if (opt && opt.dataset.url) location.replace(opt.dataset.url);
+      }
+    }
+  }
