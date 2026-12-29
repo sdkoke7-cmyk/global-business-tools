@@ -81,3 +81,93 @@ jangka panjang, bukan jaminan.
 1. Verifikasi Google Search Console + kirim sitemap (akun Google pemilik).
 2. Nanti, setelah trafik nyata: pengajuan AdSense dan keputusan affiliate/pembayaran
    (identitas & akun atas nama pemilik).
+
+---
+
+# LAPORAN FINAL EXECUTION — 29 Desember 2026
+
+## Audit & perbaikan putaran final
+- 13 halaman diaudit: title/meta unik, canonical + OG ke domain final, 1 H1/halaman,
+  JSON-LD valid, **0 noindex**, robots Allow + sitemap 13 URL, 0 link internal rusak,
+  0 referensi eksternal selain domain sendiri/schema.org.
+- Diperbaiki: grid kartu overflow di layar ±320px (`minmax(min(300px,100%),1fr)`),
+  angka hasil sangat besar kini wrap + guard overflow (hasil non-finite ditolak dengan
+  pesan jelas, bukan ∞/NaN), wording validasi max, email kontak `.example` palsu diganti
+  tautan GitHub Issues asli, favicon SVG ditambah, header keamanan `_headers`
+  (nosniff, referrer-policy, frame-options, permissions-policy) untuk Cloudflare Pages.
+- Ukuran situs deploy ±139 KB, tanpa dependensi eksternal, kalkulator 100% di browser
+  pengunjung (online 24 jam tanpa AI/API berbayar).
+
+## Pengujian kalkulator diperluas — COMPLETED AND VERIFIED
+`node tests/calc.test.js`: kasus normal + nol di semua input + desimal + angka besar
+(profit $498,9 jt) + fee 100% + margin negatif + pengeluaran > pendapatan + margin
+target 99,99% + break-even kontribusi pecahan. Semua finite, tidak ada NaN/Infinity
+untuk input dalam rentang; input kosong/negatif/di luar batas ditolak UI dengan pesan
+jelas; hasil live pada event `input` tanpa reload. `node --check` + `check_site.py`
+lolos; server lokal semua halaman/aset HTTP 200.
+
+## Produk digital — COMPLETED (belum dijual)
+3 produk selesai & bisa dipakai di `products/` (XLSX berformula + CSV + README +
+sheet "How to use"): Small Business Profit Spreadsheet (12 bulan, 36 formula, rencana
+$9), Online Seller Pricing Toolkit (20 produk, 60 formula, rencana $12), Food Business
+Cost Calculator Template (20 menu, 60 formula, rencana $9). Homepage menampilkan
+deskripsi + harga rencana + label Coming soon + minat via Contact; TANPA tombol beli
+palsu. Pembayaran: NOT STARTED (butuh akun pemilik; kandidat internasional dari
+Indonesia perlu diverifikasi saat pendaftaran, mis. Lemon Squeezy/Gumroad/PayPal —
+belum ada akun dibuat).
+
+## Affiliate — riset selesai, program NOT STARTED
+Belum ada tautan affiliate aktif (placeholder terlabel + disclosure di homepage &
+Privacy). Kandidat terverifikasi dari sumber resmi/publik, untuk didaftarkan pemilik:
+- **Shopify Affiliate** (shopify.com/affiliates): gratis, review aplikasi, audiens
+  merchant; komisi per referral merchant berbayar, payout via Impact min $10.
+  Paling relevan untuk audiens online seller global.
+- **Hostinger Affiliate** (hostinger.com/affiliates): gratis, review ±5 hari kerja,
+  komisi hosting pembelian pertama, payout PayPal/bank dengan minimum & jumlah
+  konversi minimum. Relevan untuk hosting/domain.
+- **Shopee Affiliate Indonesia**: akun Shopee personal + media sosial publik, tanpa
+  minimum follower untuk program dasar; pembayaran butuh KTP/bank atas nama sendiri.
+  Relevan untuk audiens Indonesia, kurang cocok untuk konten Inggris global.
+- Amazon Associates: tidak ada program Indonesia; hanya bila audiens/payout negara
+  program terpenuhi — bukan prioritas.
+Tidak ada akun dibuat dan tidak ada tautan palsu dipasang.
+
+## Analytics — rencana siap, tracker NOT STARTED
+Rekomendasi: **Cloudflare Web Analytics** (gratis, tanpa cookie, cukup token dari
+dashboard pemilik) untuk pengunjung/sumber/halaman populer; GA4 hanya bila butuh
+event klik affiliate/produk. Placeholder integrasi: tambahkan snippet resmi Cloudflare
+sebelum `</body>` setelah token pemilik tersedia — saat ini TIDAK ada tracker terpasang
+dan tidak ada data dikarang. Metrik laporan: pengunjung, sumber trafik, halaman
+populer, penggunaan kalkulator, klik affiliate/produk, penjualan, pendapatan kotor,
+biaya, keuntungan bersih — semuanya saat ini 0 / belum terukur.
+
+## AdSense readiness checklist
+- [x] Konten orisinal bermanfaat: 7 kalkulator + rumus/contoh/FAQ, About/Contact/
+  Privacy/Terms lengkap, navigasi jelas, mobile-friendly, HTTPS, tanpa konten terlarang.
+- [x] Slot iklan placeholder terlabel, tidak mengganggu kalkulator.
+- [ ] Trafik organik nyata & umur situs (baru online 29 Des 2026) — ajukan setelah
+  Search Console menunjukkan impresi/klik nyata.
+- [ ] Akun AdSense atas identitas pemilik + verifikasi pembayaran (tindakan pemilik).
+Status: READY TO APPLY LATER — belum diajukan, TIDAK diklaim disetujui.
+
+## LAPORAN FINAL 20 POIN
+1. URL website: https://global-business-tools.pages.dev/ — COMPLETED AND VERIFIED (online; deploy ulang versi final menunggu parent via browser)
+2. URL repository: https://github.com/sdkoke7-cmyk/global-business-tools — COMPLETED AND VERIFIED
+3. Status Cloudflare: Pages online HTTPS — COMPLETED AND VERIFIED
+4. Halaman selesai: 13/13 — COMPLETED AND VERIFIED
+5. Tujuh kalkulator: berfungsi live + validasi — COMPLETED AND VERIFIED
+6. Hasil pengujian: tes matematika diperluas + link/SEO check + HTTP 200 lokal — COMPLETED AND VERIFIED; responsivitas perangkat fisik COMPLETED BUT NOT VERIFIED (CSS diaudit)
+7. Status SEO: title/meta/canonical/OG/JSON-LD/sitemap/robots, 0 noindex — COMPLETED AND VERIFIED
+8. Google Search Console: NOT STARTED (butuh login pemilik; sitemap siap dikirim)
+9. Halaman terindeks: 0 terverifikasi / belum ada data
+10. AdSense: NOT STARTED (checklist siap, belum diajukan)
+11. Affiliate: riset COMPLETED, program/tautan NOT STARTED (placeholder terlabel)
+12. Produk digital: 3 produk XLSX/CSV selesai — COMPLETED, belum dijual
+13. Pembayaran: NOT STARTED (butuh akun pemilik)
+14. Modal aktual: Rp0
+15. Biaya aktual: Rp0
+16. Pengunjung aktual: belum terukur (tracker belum terpasang)
+17. Penjualan aktual: 0
+18. Pendapatan aktual: Rp0
+19. Keuntungan bersih: Rp0 (target Rp5.000.000/bulan = target jangka panjang, bukan jaminan)
+20. Kendala pemilik: (a) login Search Console + kirim sitemap, (b) deploy ulang zip final ke Cloudflare Pages, (c) nanti: daftar affiliate/AdSense/pembayaran atas identitas sendiri setelah trafik nyata.

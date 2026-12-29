@@ -73,7 +73,7 @@ if (typeof document !== "undefined") {
         const label = form.querySelector(`label[for="${input.id}"]`)?.textContent || input.name;
         if (!Number.isFinite(v)) error = `Please enter a valid number for "${label}".`;
         else if (v < min) error = `"${label}" must be at least ${min}.`;
-        else if (v > max) error = `"${label}" must be less than ${max}.`;
+        else if (v > max) error = `"${label}" must be at most ${max}.`;
         values[input.name] = v;
       });
       if (!error && name === "breakEven" && values.price <= values.variableCost)
@@ -83,6 +83,10 @@ if (typeof document !== "undefined") {
       if (error) { errorBox.textContent = error; errorBox.hidden = false; return; }
       errorBox.hidden = true;
       const result = Calc[name](values);
+      if (Object.values(result).some((v) => !Number.isFinite(v))) {
+        errorBox.textContent = "Those numbers are too large to calculate reliably. Please use smaller values.";
+        errorBox.hidden = false; return;
+      }
       form.querySelectorAll("[data-out]").forEach((el) => {
         const v = result[el.dataset.out];
         el.textContent = Number.isFinite(v) ? formats[el.dataset.format || "money"](v) : "—";
