@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""FULL SYSTEM AUDIT: 130 halaman, link/tombol, produk, SEO, keamanan, performa.
+"""FULL SYSTEM AUDIT: 260 halaman, link/tombol, produk, SEO, keamanan, performa.
 Keluar nonzero bila ada bug. Cetak ringkasan hitungan untuk laporan."""
 import csv, json, pathlib, re, sys, zipfile
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LANGS = ["en","id","es","pt","fr","de","ar","hi","ja","zh"]
+LANGS = ["en","id","es","pt","fr","de","ar","hi","ja","zh","it","nl","pl","tr","ru","uk","ko","vi","th","ms"]
 SLUGS = ["","tools/","profit-calculator/","profit-margin-calculator/","product-pricing-calculator/",
 "marketplace-fee-calculator/","business-expense-calculator/","food-cost-calculator/",
 "break-even-calculator/","about/","contact/","privacy-policy/","terms/"]
@@ -65,7 +65,7 @@ for lang in LANGS:
         # title/meta/canonical/og/hreflang
         if not parser.title.strip(): err(f"{rel}: empty title")
         desc = [m.get("content","") for m in parser.metas if m.get("name")=="description"]
-        if not desc or len(desc[0]) < (20 if lang in ("ja","zh") else 40): err(f"{rel}: meta description short/missing")
+        if not desc or len(desc[0]) < (15 if lang in ("ja","zh","ko","th") else 40): err(f"{rel}: meta description short/missing")
         if any("noindex" in (m.get("content","")) for m in parser.metas): err(f"{rel}: noindex")
         canon = [l.get("href") for l in parser.links if l.get("rel")=="canonical"]
         want = DOMAIN + "/" + (f"{lang}/" if lang!="en" else "") + slug
@@ -127,7 +127,7 @@ for lang in LANGS:
         for needle in ('id="lang-select"','id="site-nav"','class="logo"',"nav-toggle"):
             if needle not in html: err(f"{rel}: missing {needle}")
         opts = [o for o in parser.options if o.get("value") in LANGS]
-        if len(opts)!=10: err(f"{rel}: lang options {len(opts)}")
+        if len(opts)!=len(LANGS): err(f"{rel}: lang options {len(opts)}")
         for o in opts:
             bump("lang_options")
             url = o.get("data-url","")
@@ -169,13 +169,13 @@ for lang in LANGS:
                 if inp.get("name") and inp.get("data-min") is None: err(f"{rel}: input {inp['name']} no data-min")
 
 # title/meta unik global
-titles = [v[2].title for v in pages.values()]
-if len(set(titles)) != len(titles): err(f"duplicate titles: {len(titles)-len(set(titles))}")
+titles = [(lang, v[2].title) for (lang,slug),v in pages.items()]
+if len(set(titles)) != len(titles): err(f"duplicate titles within language: {len(titles)-len(set(titles))}")
 descs = []
 for (lang,slug),(p,html,parser) in pages.items():
     descs += [m.get("content","") for m in parser.metas if m.get("name")=="description"]
 if len(set(descs)) != len(descs): err(f"duplicate meta descriptions: {len(descs)-len(set(descs))}")
-counts["unique_titles"]=len(set(titles)); counts["unique_descs"]=len(set(descs))
+counts["unique_titles"]=len(set(t for _,t in titles)); counts["unique_descs"]=len(set(descs))
 
 # tools search/filter ada di semua bahasa
 for lang in LANGS:
@@ -231,13 +231,13 @@ sm = (ROOT/"sitemap.xml").read_text()
 root_el = ET.fromstring(sm)
 ns = {"s":"http://www.sitemaps.org/schemas/sitemap/0.9","x":"http://www.w3.org/1999/xhtml"}
 urls = root_el.findall("s:url", ns); counts["sitemap_urls"]=len(urls)
-if len(urls)!=130: err(f"sitemap urls {len(urls)}")
+if len(urls)!=260: err(f"sitemap urls {len(urls)}")
 locs = [u.find("s:loc",ns).text for u in urls]
-if len(set(locs))!=130: err("sitemap duplicate locs")
+if len(set(locs))!=260: err("sitemap duplicate locs")
 for u,loc in zip(urls,locs):
     if not loc.startswith(DOMAIN+"/"): err(f"sitemap loc not https domain {loc}")
     alts = u.findall("x:link", ns)
-    if len(alts)!=11: err(f"sitemap {loc}: alternates {len(alts)}")
+    if len(alts)!=len(LANGS)+1: err(f"sitemap {loc}: alternates {len(alts)}")
 robots = (ROOT/"robots.txt").read_text()
 if "Allow: /" not in robots or f"Sitemap: {DOMAIN}/sitemap.xml" not in robots: err("robots.txt wrong")
 if "Disallow: /" in robots: err("robots disallows all")

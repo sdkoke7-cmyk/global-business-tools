@@ -29,6 +29,7 @@ class El {
   fire(ev, e = {}) { (this.listeners[ev] || []).forEach(fn => fn({ preventDefault() {}, ...e })); }
   setAttribute(k, v) { this.attrs[k] = v; }
   blur() { this.fire("blur"); }
+  dispatchEvent(e) { this.fire(e.type, e); return true; }
   querySelectorAll(sel) { return queryAll(this._all || [], sel); }
   querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
   closest(sel) { return sel === "main" ? this._main : null; }
@@ -69,9 +70,10 @@ function buildPage(rel, lang, preset = {}) {
   // lang select
   const selM = html.match(/<select id="lang-select"[^>]*>(.*?)<\/select>/s);
   const langSelect = new El("select", { id: "lang-select" });
-  langSelect.options = [...selM[1].matchAll(/<option value="([^"]+)" data-url="([^"]+)"( selected)?>/g)]
-    .map(m => { const o = new El("option", { value: m[1], "data-url": m[2] }); o.selected = !!m[3]; return o; });
+  langSelect.options = [...selM[1].matchAll(/<option value="([^"]+)" data-url="([^"]+)"( selected)?>([^<]*)</g)]
+    .map(m => { const o = new El("option", { value: m[1], "data-url": m[2], _text: m[4] }); o.selected = !!m[3]; return o; });
   langSelect.selectedOptions = [langSelect.options.find(o => o.selected)];
+  langSelect.parentNode = new El("label", { class: "lang-picker" });
   els.push(langSelect);
   // nav
   const nav = new El("nav", { id: "site-nav" }); els.push(nav);
@@ -98,7 +100,7 @@ function buildPage(rel, lang, preset = {}) {
   };
   const location = { pathname: lang === "en" ? "/" : `/${lang}/`, href: "", replaced: "",
     replace(u) { this.replaced = u; } };
-  const sandbox = { document, window: { GBT_I18N: msgs }, location, console,
+  const sandbox = { document, window: { GBT_I18N: msgs }, location, console, Event: class { constructor(type) { this.type = type; } },
     localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => store[k] = v } };
   vm.createContext(sandbox); vm.runInContext(appJs, sandbox);
   return { els, form, langSelect, nav, toggle, store, location, document,
@@ -111,8 +113,8 @@ function buildPage(rel, lang, preset = {}) {
 }
 const setVals = (page, vals) => { for (const [k, v] of Object.entries(vals)) page.inputs[k].value = String(v); };
 
-// --- 7 calculators x 10 languages: defaults render, live + submit work ---
-const LANGS = ["en","id","es","pt","fr","de","ar","hi","ja","zh"];
+// --- 7 calculators x 20 languages: defaults render, live + submit work ---
+const LANGS = ["en","id","es","pt","fr","de","ar","hi","ja","zh","it","nl","pl","tr","ru","uk","ko","vi","th","ms"];
 const CALC_PAGES = ["profit-calculator","profit-margin-calculator","product-pricing-calculator",
   "marketplace-fee-calculator","business-expense-calculator","food-cost-calculator","break-even-calculator"];
 for (const lang of LANGS) for (const slug of CALC_PAGES) {
@@ -188,7 +190,7 @@ p.langSelect.selectedOptions = [p.langSelect.options.find(o => o.value === "id")
 p.langSelect.fire("change");
 ok(p.store["gbt-lang"] === "id", "lang persisted");
 ok(p.location.href.endsWith("/id/"), `lang navigates ${p.location.href}`);
-ok(p.langSelect.options.length === 10, "10 lang options");
+ok(p.langSelect.options.length === 20, "20 lang options");
 // --- Tools search/filter (en + id) ---
 for (const rel of ["tools/index.html", "id/tools/index.html"]) {
   const page = buildPage(rel, rel.startsWith("id") ? "id" : "en");
@@ -216,7 +218,7 @@ ok(!p.nav.classList.contains("open") && p.toggle.attrs["aria-expanded"] === "fal
 const changeCurrency = (page, code) => { page.currencySelect.value = code; page.currencySelect.fire("change"); };
 p = buildPage("profit-calculator/index.html", "en");
 ok(p.currencySelect, "currency selector injected on calculator page");
-ok(p.currencySelect.children.length === 20, `20 currencies, got ${p.currencySelect.children.length}`);
+ok(p.currencySelect.children.length >= 150, `150+ ISO currencies, got ${p.currencySelect.children.length}`);
 ok(p.currencySelect.value === "USD", "en default USD");
 setVals(p, { price: 100, unitCost: 60, quantity: 10, fixedCosts: 0 }); p.form.fire("submit");
 ok(p.outs.profit.textContent.includes("$") && p.outs.profit.textContent.includes("400"), `USD profit ${p.outs.profit.textContent}`);
@@ -254,12 +256,12 @@ p = buildPage("id/profit-calculator/index.html", "id");
 const sel = p.currencySelect;
 const selectedOpt = () => sel.children.find(o => o.value === sel.value);
 ok(selectedOpt().textContent === "Rp", `closed shows symbol only: ${selectedOpt().textContent}`);
-ok(sel.children.every(o => o.textContent.length <= 4), "all closed options symbol only");
+ok(sel.children.every(o => o.textContent.length <= 6 && !o.textContent.includes("—")), "all closed options symbol only");
 sel.fire("focus");
 ok(selectedOpt().textContent === "IDR Rp — Indonesian Rupiah", `open full: ${selectedOpt().textContent}`);
 ok(sel.children.some(o => o.textContent === "USD $ — US Dollar"), "open list USD full");
 ok(sel.children.some(o => o.textContent === "JPY ¥ — Japanese Yen"), "open list JPY full");
-ok(sel.children.length === 20, "open list still 20");
+ok(sel.children.length >= 150, "open list still 150+");
 sel.fire("blur");
 ok(selectedOpt().textContent === "Rp", "blur collapses to symbol");
 sel.fire("mousedown");
@@ -271,4 +273,38 @@ sel.fire("keydown", { key: "Escape" });
 ok(selectedOpt().textContent === "€", "Esc keeps symbol only");
 ok(p.labels.every(l => !/Rupiah|Euro|Dollar/.test(l.textContent)), "labels symbol only, no currency name");
 
-console.log(`DOM simulation passed: ${passed} assertions (70 calc pages, validation, selector, search, nav).`);
+
+// --- ISO 4217 currency search (country/code/name) + rare currency ---
+p = buildPage("profit-calculator/index.html", "en");
+const picker = p.form.children.find(c => c.className === "currency-picker");
+const curSearch = picker.children.find(c => c.id === "currency-search");
+ok(curSearch, "currency search input injected");
+for (const [q, code] of [["indonesia", "IDR"], ["japan", "JPY"], ["zloty", "PLN"], ["korean", "KRW"], ["CHF", "CHF"]]) {
+  curSearch.value = q; curSearch.fire("input");
+  const vis = p.currencySelect.children.filter(o => !o.hidden);
+  ok(vis.some(o => o.value === code), `currency search '${q}' finds ${code}`);
+  ok(vis.length < p.currencySelect.children.length, `currency search '${q}' filters`);
+}
+curSearch.value = ""; curSearch.fire("input");
+ok(p.currencySelect.children.every(o => !o.hidden), "currency search reset shows all");
+changeCurrency(p, "CHF");
+ok(p.store["gbt-currency"] === "CHF", "rare currency CHF persisted");
+ok(p.outs.profit.textContent.includes("CHF"), `CHF formatted ${p.outs.profit.textContent}`);
+// --- Language search (native names + ISO codes) ---
+p = buildPage("index.html", "en");
+const langSearch = p.langSelect.parentNode.children.find(c => c.id === "lang-search");
+ok(langSearch, "language search input injected");
+langSearch.value = "한국"; langSearch.fire("input");
+ok(p.langSelect.options.filter(o => !o.hidden).some(o => o.value === "ko"), "lang search native name finds ko");
+langSearch.value = "uk"; langSearch.fire("input");
+ok(p.langSelect.options.filter(o => !o.hidden).some(o => o.value === "uk"), "lang search code finds uk");
+langSearch.value = ""; langSearch.fire("input");
+ok(p.langSelect.options.every(o => !o.hidden), "lang search reset");
+// new-language defaults: currency + rendered results
+for (const [lang, code] of [["ko","KRW"],["th","THB"],["ms","MYR"],["pl","PLN"],["tr","TRY"],["vi","VND"]]) {
+  const page = buildPage(lang + "/profit-calculator/index.html", lang);
+  ok(page.currencySelect.value === code, `${lang} default currency ${code}`);
+  ok(Object.values(page.outs).every(o => o.textContent !== "—"), `${lang} results render`);
+}
+
+console.log(`DOM simulation passed: ${passed} assertions (140 calc pages, validation, selector, search, nav).`);
