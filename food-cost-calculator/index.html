@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Cost Calculator — Free Online Calculator | Global Business Tools</title><meta name="description" content="Calculate ingredient cost per portion and the menu price needed to hit your target food cost percentage. Built for cafes, restaurants and home food businesses.">
+<link rel="canonical" href="https://global-business-tools.pages.dev/food-cost-calculator/">
+<meta property="og:type" content="website"><meta property="og:title" content="Food Cost Calculator — Free Online Calculator | Global Business Tools">
+<meta property="og:description" content="Calculate ingredient cost per portion and the menu price needed to hit your target food cost percentage. Built for cafes, restaurants and home food businesses."><meta property="og:url" content="https://global-business-tools.pages.dev/food-cost-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Food Cost Calculator", "url": "https://global-business-tools.pages.dev/food-cost-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What food cost percentage should I target?", "acceptedAnswer": {"@type": "Answer", "text": "Many restaurants target 28\u201335% for food. Lower is safer for profit but may make menu prices uncompetitive."}}, {"@type": "Question", "name": "Does this include labor and rent?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 food cost covers ingredients and packaging. Labor, rent and utilities must be covered by the remaining gross profit."}}, {"@type": "Question", "name": "How do I handle waste and spoilage?", "acceptedAnswer": {"@type": "Answer", "text": "Add a waste allowance to the batch cost, for example 5\u201310%, so your portion cost reflects reality."}}]}]}</script>
+</head><body>
+<header class="site"><div class="wrap header-in">
+<a class="logo" href="../">Global<span>Business</span>Tools</a>
+<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">☰</button>
+<nav id="site-nav" aria-label="Main">
+<a href="../tools/">All Tools</a><a href="../profit-calculator/">Profit</a>
+<a href="../product-pricing-calculator/">Pricing</a><a href="../about/">About</a>
+<a href="../contact/">Contact</a></nav></div></header>
+<main><section><div class="wrap">
+<p class="breadcrumb"><a href="../">Home</a> / <a href="../tools/">All Tools</a> / Food Cost Calculator</p>
+<h1 class="page">Food Cost Calculator</h1><p class="lead">Food businesses live or die on portion cost. Enter what a batch of ingredients costs, how many portions it makes, and your target food cost percentage to get a menu price that protects your margin.</p>
+<div class="calc-layout">
+<form class="calc" data-calc="foodCost" novalidate>
+<div class="field"><label for="batchCost">Total ingredient cost for the batch ($)</label>
+<input id="batchCost" name="batchCost" type="number" inputmode="decimal" step="any" min="0" value="60" data-min="0" required></div><div class="field"><label for="portions">Portions the batch makes</label>
+<input id="portions" name="portions" type="number" inputmode="decimal" step="any" min="0.01" value="20" data-min="0.01" required></div><div class="field"><label for="packagingPerPortion">Packaging cost per portion ($)</label>
+<input id="packagingPerPortion" name="packagingPerPortion" type="number" inputmode="decimal" step="any" min="0" value="0.40" data-min="0" required></div><div class="field"><label for="targetFoodCost">Target food cost (%)</label>
+<input id="targetFoodCost" name="targetFoodCost" type="number" inputmode="decimal" step="any" min="0.01" value="30" data-min="0.01" data-max="100" required></div>
+<p class="form-error" role="alert" hidden></p>
+<button class="btn primary" type="submit">Calculate</button>
+<p class="hint">Results update live as you type. All calculations happen in your browser.</p>
+</form>
+<div class="results" aria-live="polite"><h2>Your results</h2><div class="result-row main"><span>Suggested menu price</span><span class="val" data-out="suggestedPrice" data-format="money">—</span></div><div class="result-row"><span>Total cost per portion</span><span class="val" data-out="costPerPortion" data-format="money">—</span></div><div class="result-row"><span>Ingredient cost per portion</span><span class="val" data-out="ingredientPerPortion" data-format="money">—</span></div><div class="result-row"><span>Gross profit per portion</span><span class="val" data-out="grossProfitPerPortion" data-format="money">—</span></div></div>
+</div>
+<div class="ad-slot" aria-label="Advertisement placeholder">Advertisement space — reserved for future partners. No ads are shown yet.</div>
+<h2>How the Food Cost Calculator works</h2>
+<p class="formula">Cost per portion = (Batch cost ÷ Portions) + Packaging   •   Menu price = Cost per portion ÷ (Target food cost ÷ 100)</p>
+<h2>Example</h2><p>A $60 batch makes 20 portions: $3.00 ingredients + $0.40 packaging = $3.40 per portion. At a 30% food cost target, menu price = 3.40 ÷ 0.30 = $11.33.</p>
+<h2>Frequently asked questions</h2><details><summary>What food cost percentage should I target?</summary><p>Many restaurants target 28–35% for food. Lower is safer for profit but may make menu prices uncompetitive.</p></details><details><summary>Does this include labor and rent?</summary><p>No — food cost covers ingredients and packaging. Labor, rent and utilities must be covered by the remaining gross profit.</p></details><details><summary>How do I handle waste and spoilage?</summary><p>Add a waste allowance to the batch cost, for example 5–10%, so your portion cost reflects reality.</p></details>
+<h2>Related calculators</h2><div class="grid"><article class="card tool-card" data-category="profit">
+<span class="tag">profit</span><h3><a href="../profit-calculator/">Profit Calculator</a></h3>
+<p>Calculate total profit, revenue and margin from selling price, unit cost, quantity sold and fixed costs. Free, instant, no sign-up.</p><a href="../profit-calculator/">Use the Profit Calculator →</a></article><article class="card tool-card" data-category="profit">
+<span class="tag">profit</span><h3><a href="../profit-margin-calculator/">Profit Margin Calculator</a></h3>
+<p>Calculate gross profit, profit margin percentage and markup from revenue and cost. Understand the difference between margin and markup.</p><a href="../profit-margin-calculator/">Use the Profit Margin Calculator →</a></article><article class="card tool-card" data-category="pricing">
+<span class="tag">pricing</span><h3><a href="../product-pricing-calculator/">Product Pricing Calculator</a></h3>
+<p>Find the selling price you need to hit a target profit margin, based on unit cost and extra per-unit costs like packaging and shipping.</p><a href="../product-pricing-calculator/">Use the Product Pricing Calculator →</a></article></div>
+</div></section></main>
+<footer class="site"><div class="wrap"><div class="footer-grid">
+<div><p><strong>Global Business Tools</strong></p>
+<p>Free, practical calculators for small business owners, online sellers and freelancers worldwide. No sign-up, no downloads — just clear numbers for better decisions.</p></div>
+<div><p><strong>Calculators</strong></p><ul><li><a href="../profit-calculator/">Profit Calculator</a></li><li><a href="../profit-margin-calculator/">Profit Margin Calculator</a></li><li><a href="../product-pricing-calculator/">Product Pricing Calculator</a></li><li><a href="../marketplace-fee-calculator/">Marketplace Fee Calculator</a></li><li><a href="../business-expense-calculator/">Business Expense Calculator</a></li><li><a href="../food-cost-calculator/">Food Cost Calculator</a></li><li><a href="../break-even-calculator/">Break-Even Calculator</a></li></ul></div>
+<div><p><strong>Company</strong></p><ul>
+<li><a href="../about/">About Us</a></li><li><a href="../contact/">Contact Us</a></li>
+<li><a href="../privacy-policy/">Privacy Policy</a></li>
+<li><a href="../terms/">Terms and Conditions</a></li></ul></div></div>
+<p class="copyright">© 2027 Global Business Tools. Calculations are estimates for planning only and are not financial advice.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+</body></html>

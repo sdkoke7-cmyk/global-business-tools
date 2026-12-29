@@ -1,0 +1,2 @@
+Menu Item,Batch Ingredient Cost,Portions per Batch,Packaging per Portion,Cost per Portion,Target Food Cost %,Suggested Menu Price,Gross Profit per Portion
+Example Rice Bowl,60,20,0.40,=B2/C2+D2,30,=E2/(F2/100),=G2-E2

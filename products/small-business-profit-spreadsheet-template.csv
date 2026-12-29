@@ -1,0 +1,4 @@
+Month,Revenue,Product Costs,Marketplace Fees,Shipping,Marketing,Rent,Salaries,Other Expenses,Total Costs,Net Profit,Net Margin %
+2027-01,8000,3200,400,250,400,800,2500,300,=SUM(C2:I2),=B2-J2,=IF(B2=0,0,K2/B2)
+2027-02,,,,,,,,,,,
+2027-03,,,,,,,,,,,

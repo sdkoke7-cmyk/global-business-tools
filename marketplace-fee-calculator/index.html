@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketplace Fee Calculator — Free Online Calculator | Global Business Tools</title><meta name="description" content="Calculate marketplace commission, fixed order fees, net payout and profit. Fee percentage is editable because every marketplace charges differently.">
+<link rel="canonical" href="https://global-business-tools.pages.dev/marketplace-fee-calculator/">
+<meta property="og:type" content="website"><meta property="og:title" content="Marketplace Fee Calculator — Free Online Calculator | Global Business Tools">
+<meta property="og:description" content="Calculate marketplace commission, fixed order fees, net payout and profit. Fee percentage is editable because every marketplace charges differently."><meta property="og:url" content="https://global-business-tools.pages.dev/marketplace-fee-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Marketplace Fee Calculator", "url": "https://global-business-tools.pages.dev/marketplace-fee-calculator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do I find my fee percentage?", "acceptedAnswer": {"@type": "Answer", "text": "In your marketplace seller dashboard or fee schedule. Fees differ by category and country, which is why this field is fully editable."}}, {"@type": "Question", "name": "Does this include shipping and ads?", "acceptedAnswer": {"@type": "Answer", "text": "No. Add shipping you pay and ad spend to the product cost per order for a fuller picture."}}, {"@type": "Question", "name": "Why is profit lower than expected?", "acceptedAnswer": {"@type": "Answer", "text": "Percentage fees apply to the full sale price including shipping you charge. Small fixed fees also add up on low-priced items."}}]}]}</script>
+</head><body>
+<header class="site"><div class="wrap header-in">
+<a class="logo" href="../">Global<span>Business</span>Tools</a>
+<button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">☰</button>
+<nav id="site-nav" aria-label="Main">
+<a href="../tools/">All Tools</a><a href="../profit-calculator/">Profit</a>
+<a href="../product-pricing-calculator/">Pricing</a><a href="../about/">About</a>
+<a href="../contact/">Contact</a></nav></div></header>
+<main><section><div class="wrap">
+<p class="breadcrumb"><a href="../">Home</a> / <a href="../tools/">All Tools</a> / Marketplace Fee Calculator</p>
+<h1 class="page">Marketplace Fee Calculator</h1><p class="lead">Every marketplace charges different fees, and they change over time. Enter the fee percentage from your seller dashboard — nothing is assumed — and see your real payout and profit per order.</p>
+<div class="calc-layout">
+<form class="calc" data-calc="marketplace" novalidate>
+<div class="field"><label for="salePrice">Sale price per order ($)</label>
+<input id="salePrice" name="salePrice" type="number" inputmode="decimal" step="any" min="0" value="50" data-min="0" required></div><div class="field"><label for="quantity">Number of orders</label>
+<input id="quantity" name="quantity" type="number" inputmode="decimal" step="any" min="0" value="100" data-min="0" required></div><div class="field"><label for="feePercent">Marketplace fee (%)</label>
+<input id="feePercent" name="feePercent" type="number" inputmode="decimal" step="any" min="0" value="12" data-min="0" data-max="100" required></div><div class="field"><label for="fixedFee">Fixed fee per order ($)</label>
+<input id="fixedFee" name="fixedFee" type="number" inputmode="decimal" step="any" min="0" value="0.30" data-min="0" required></div><div class="field"><label for="unitCost">Product cost per order ($)</label>
+<input id="unitCost" name="unitCost" type="number" inputmode="decimal" step="any" min="0" value="18" data-min="0" required></div>
+<p class="form-error" role="alert" hidden></p>
+<button class="btn primary" type="submit">Calculate</button>
+<p class="hint">Results update live as you type. All calculations happen in your browser.</p>
+</form>
+<div class="results" aria-live="polite"><h2>Your results</h2><div class="result-row main"><span>Net payout</span><span class="val" data-out="payout" data-format="money">—</span></div><div class="result-row"><span>Gross sales</span><span class="val" data-out="gross" data-format="money">—</span></div><div class="result-row"><span>Total marketplace fees</span><span class="val" data-out="totalFees" data-format="money">—</span></div><div class="result-row"><span>Payout per order</span><span class="val" data-out="payoutPerOrder" data-format="money">—</span></div><div class="result-row"><span>Profit after product cost</span><span class="val" data-out="profit" data-format="money">—</span></div></div>
+</div>
+<div class="ad-slot" aria-label="Advertisement placeholder">Advertisement space — reserved for future partners. No ads are shown yet.</div>
+<h2>How the Marketplace Fee Calculator works</h2>
+<p class="formula">Payout = (Sale price × Orders) − (Gross × Fee %) − (Fixed fee × Orders)</p>
+<h2>Example</h2><p>100 orders at $50 with a 12% fee and $0.30 fixed fee: gross $5,000, fees $600 + $30 = $630, payout $4,370. After $18 product cost per order, profit is $2,570.</p>
+<h2>Frequently asked questions</h2><details><summary>Where do I find my fee percentage?</summary><p>In your marketplace seller dashboard or fee schedule. Fees differ by category and country, which is why this field is fully editable.</p></details><details><summary>Does this include shipping and ads?</summary><p>No. Add shipping you pay and ad spend to the product cost per order for a fuller picture.</p></details><details><summary>Why is profit lower than expected?</summary><p>Percentage fees apply to the full sale price including shipping you charge. Small fixed fees also add up on low-priced items.</p></details>
+<h2>Related calculators</h2><div class="grid"><article class="card tool-card" data-category="profit">
+<span class="tag">profit</span><h3><a href="../profit-calculator/">Profit Calculator</a></h3>
+<p>Calculate total profit, revenue and margin from selling price, unit cost, quantity sold and fixed costs. Free, instant, no sign-up.</p><a href="../profit-calculator/">Use the Profit Calculator →</a></article><article class="card tool-card" data-category="profit">
+<span class="tag">profit</span><h3><a href="../profit-margin-calculator/">Profit Margin Calculator</a></h3>
+<p>Calculate gross profit, profit margin percentage and markup from revenue and cost. Understand the difference between margin and markup.</p><a href="../profit-margin-calculator/">Use the Profit Margin Calculator →</a></article><article class="card tool-card" data-category="pricing">
+<span class="tag">pricing</span><h3><a href="../product-pricing-calculator/">Product Pricing Calculator</a></h3>
+<p>Find the selling price you need to hit a target profit margin, based on unit cost and extra per-unit costs like packaging and shipping.</p><a href="../product-pricing-calculator/">Use the Product Pricing Calculator →</a></article></div>
+</div></section></main>
+<footer class="site"><div class="wrap"><div class="footer-grid">
+<div><p><strong>Global Business Tools</strong></p>
+<p>Free, practical calculators for small business owners, online sellers and freelancers worldwide. No sign-up, no downloads — just clear numbers for better decisions.</p></div>
+<div><p><strong>Calculators</strong></p><ul><li><a href="../profit-calculator/">Profit Calculator</a></li><li><a href="../profit-margin-calculator/">Profit Margin Calculator</a></li><li><a href="../product-pricing-calculator/">Product Pricing Calculator</a></li><li><a href="../marketplace-fee-calculator/">Marketplace Fee Calculator</a></li><li><a href="../business-expense-calculator/">Business Expense Calculator</a></li><li><a href="../food-cost-calculator/">Food Cost Calculator</a></li><li><a href="../break-even-calculator/">Break-Even Calculator</a></li></ul></div>
+<div><p><strong>Company</strong></p><ul>
+<li><a href="../about/">About Us</a></li><li><a href="../contact/">Contact Us</a></li>
+<li><a href="../privacy-policy/">Privacy Policy</a></li>
+<li><a href="../terms/">Terms and Conditions</a></li></ul></div></div>
+<p class="copyright">© 2027 Global Business Tools. Calculations are estimates for planning only and are not financial advice.</p>
+</div></footer>
+<script src="../assets/app.js" defer></script>
+</body></html>
