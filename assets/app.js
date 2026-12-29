@@ -93,7 +93,7 @@ if (typeof document !== "undefined") {
         errorBox.textContent = msg(5, {});
         errorBox.hidden = false; return;
       }
-      form.querySelectorAll("[data-out]").forEach((el) => {
+      (form.closest("main") || document).querySelectorAll("[data-out]").forEach((el) => {
         const v = result[el.dataset.out];
         el.textContent = Number.isFinite(v) ? formats[el.dataset.format || "money"](v) : "—";
         el.classList.toggle("negative", v < 0);
