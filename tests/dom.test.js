@@ -28,6 +28,7 @@ class El {
   get firstChild() { return this.children[0] || null; }
   fire(ev, e = {}) { (this.listeners[ev] || []).forEach(fn => fn({ preventDefault() {}, ...e })); }
   setAttribute(k, v) { this.attrs[k] = v; }
+  blur() { this.fire("blur"); }
   querySelectorAll(sel) { return queryAll(this._all || [], sel); }
   querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
   closest(sel) { return sel === "main" ? this._main : null; }
@@ -247,5 +248,27 @@ for (const slug of CALC_PAGES) {
   ok(page.labels.every(l => !l.textContent.includes("$")), `${slug} labels no $ after IDR`);
   ok(Object.values(page.outs).every(o => !o.textContent.includes("$")), `${slug} results no $ after IDR`);
 }
+
+// --- Currency picker UI: closed = symbol only, open = full info ---
+p = buildPage("id/profit-calculator/index.html", "id");
+const sel = p.currencySelect;
+const selectedOpt = () => sel.children.find(o => o.value === sel.value);
+ok(selectedOpt().textContent === "Rp", `closed shows symbol only: ${selectedOpt().textContent}`);
+ok(sel.children.every(o => o.textContent.length <= 4), "all closed options symbol only");
+sel.fire("focus");
+ok(selectedOpt().textContent === "IDR Rp — Indonesian Rupiah", `open full: ${selectedOpt().textContent}`);
+ok(sel.children.some(o => o.textContent === "USD $ — US Dollar"), "open list USD full");
+ok(sel.children.some(o => o.textContent === "JPY ¥ — Japanese Yen"), "open list JPY full");
+ok(sel.children.length === 20, "open list still 20");
+sel.fire("blur");
+ok(selectedOpt().textContent === "Rp", "blur collapses to symbol");
+sel.fire("mousedown");
+ok(selectedOpt().textContent.includes("Indonesian Rupiah"), "mousedown expands full");
+changeCurrency(p, "EUR");
+ok(selectedOpt().textContent === "€", `after change closed symbol only: ${selectedOpt().textContent}`);
+ok(p.store["gbt-currency"] === "EUR", "EUR persisted after UI change");
+sel.fire("keydown", { key: "Escape" });
+ok(selectedOpt().textContent === "€", "Esc keeps symbol only");
+ok(p.labels.every(l => !/Rupiah|Euro|Dollar/.test(l.textContent)), "labels symbol only, no currency name");
 
 console.log(`DOM simulation passed: ${passed} assertions (70 calc pages, validation, selector, search, nav).`);

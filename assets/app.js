@@ -125,14 +125,31 @@ if (typeof document !== "undefined") {
     CURRENCIES.forEach(([code, symbol, name]) => {
       const opt = document.createElement("option");
       opt.value = code;
-      opt.textContent = `${code} ${symbol} — ${name}`;
+      // Closed dropdown shows ONLY the symbol; the full text is swapped in
+      // while the dropdown is being opened (focus/mousedown/keydown).
+      opt.dataset.symbol = symbol;
+      opt.dataset.full = `${code} ${symbol} — ${name}`;
+      opt.textContent = symbol;
       if (code === currency) opt.selected = true;
       select.appendChild(opt);
     });
     select.value = currency;
+    const setOptionText = (full) => {
+      [...select.children].forEach((opt) => {
+        opt.textContent = full ? opt.dataset.full : opt.dataset.symbol;
+      });
+    };
+    select.addEventListener("focus", () => setOptionText(true));
+    select.addEventListener("mousedown", () => setOptionText(true));
+    select.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { setOptionText(false); select.blur(); }
+      else setOptionText(true);
+    });
+    select.addEventListener("blur", () => setOptionText(false));
     select.addEventListener("change", () => {
       currency = select.value;
       try { localStorage.setItem("gbt-currency", currency); } catch (e) {}
+      setOptionText(false);
       applyCurrencySymbol();
       rerunAll.forEach((run) => run());
     });
