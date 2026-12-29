@@ -8,8 +8,11 @@ import json, pathlib, re, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOMAIN = "https://global-business-tools.pages.dev"
-LANGS = ["en","id","es","pt","fr","de","ar","hi","ja","zh"]
-NAMES = {"en":"English","id":"Bahasa Indonesia","es":"Español","pt":"Português","fr":"Français","de":"Deutsch","ar":"العربية","hi":"हिन्दी","ja":"日本語","zh":"中文"}
+# ISO 639 language catalog (extensible): add code here + NAMES + MSG + i18n/<code>.json
+LANGS = ["en","id","es","pt","fr","de","ar","hi","ja","zh",
+         "it","nl","pl","tr","ru","uk","ko","vi","th","ms"]
+RTL_LANGS = {"ar","he","fa","ur"}
+NAMES = {"en":"English","id":"Bahasa Indonesia","es":"Español","pt":"Português","fr":"Français","de":"Deutsch","ar":"العربية","hi":"हिन्दी","ja":"日本語","zh":"中文","it":"Italiano","nl":"Nederlands","pl":"Polski","tr":"Türkçe","ru":"Русский","uk":"Українська","ko":"한국어","vi":"Tiếng Việt","th":"ไทย","ms":"Bahasa Melayu"}
 SLUGS = ["","tools/","profit-calculator/","profit-margin-calculator/","product-pricing-calculator/",
 "marketplace-fee-calculator/","business-expense-calculator/","food-cost-calculator/",
 "break-even-calculator/","about/","contact/","privacy-policy/","terms/"]
@@ -25,6 +28,16 @@ MSG = {
 "hi":["कृपया \"{label}\" के लिए मान्य संख्या दर्ज करें।","\"{label}\" कम से कम {min} होना चाहिए।","\"{label}\" अधिकतम {max} होना चाहिए।","बिक्री मूल्य प्रति इकाई परिवर्तनीय लागत से अधिक होना चाहिए, अन्यथा ब्रेक-ईवन संभव नहीं है।","पोर्शन शून्य से अधिक होने चाहिए।","ये संख्याएँ विश्वसनीय गणना के लिए बहुत बड़ी हैं। कृपया छोटे मान उपयोग करें।","भाषा"],
 "ja":["「{label}」に有効な数値を入力してください。","「{label}」は{min}以上である必要があります。","「{label}」は{max}以下である必要があります。","販売価格は1単位あたりの変動費より高くなければ、損益分岐点には到達できません。","ポーション数は0より大きくする必要があります。","数値が大きすぎて正確に計算できません。より小さい値を使用してください。","言語"],
 "zh":["请为“{label}”输入有效数字。","“{label}”至少为 {min}。","“{label}”至多为 {max}。","售价必须高于每单位可变成本，否则无法达到盈亏平衡。","份数必须大于零。","这些数字太大，无法可靠计算。请使用较小的数值。","语言"],
+"it":["Inserisci un numero valido per \"{label}\".","\"{label}\" deve essere almeno {min}.","\"{label}\" deve essere al massimo {max}.","Il prezzo di vendita deve essere superiore al costo variabile per unità, altrimenti il pareggio è impossibile.","Le porzioni devono essere maggiori di zero.","Questi numeri sono troppo grandi per un calcolo affidabile. Usa valori più piccoli.","Lingua"],
+"nl":["Voer een geldig getal in voor \"{label}\".","\"{label}\" moet minstens {min} zijn.","\"{label}\" mag hoogstens {max} zijn.","De verkoopprijs moet hoger zijn dan de variabele kosten per eenheid, anders is break-even onmogelijk.","Porties moeten groter dan nul zijn.","Die getallen zijn te groot om betrouwbaar te berekenen. Gebruik kleinere waarden.","Taal"],
+"pl":["Wpisz prawidłową liczbę dla \"{label}\".","\"{label}\" musi wynosić co najmniej {min}.","\"{label}\" może wynosić co najwyżej {max}.","Cena sprzedaży musi być wyższa niż koszt zmienny na jednostkę, inaczej próg rentowności jest niemożliwy.","Porcje muszą być większe od zera.","Te liczby są zbyt duże, aby obliczyć je wiarygodnie. Użyj mniejszych wartości.","Język"],
+"tr":["\"{label}\" için geçerli bir sayı girin.","\"{label}\" en az {min} olmalıdır.","\"{label}\" en fazla {max} olmalıdır.","Satış fiyatı birim başına değişken maliyetten yüksek olmalıdır, aksi halde başabaş noktası imkansızdır.","Porsiyonlar sıfırdan büyük olmalıdır.","Bu sayılar güvenilir hesaplama için çok büyük. Daha küçük değerler kullanın.","Dil"],
+"ru":["Введите корректное число для \"{label}\".","\"{label}\" должно быть не менее {min}.","\"{label}\" должно быть не более {max}.","Цена продажи должна быть выше переменных затрат на единицу, иначе безубыточность невозможна.","Порции должны быть больше нуля.","Эти числа слишком велики для надёжного расчёта. Используйте меньшие значения.","Язык"],
+"uk":["Введіть коректне число для \"{label}\".","\"{label}\" має бути щонайменше {min}.","\"{label}\" має бути щонайбільше {max}.","Ціна продажу має бути вищою за змінні витрати на одиницю, інакше беззбитковість неможлива.","Порції мають бути більшими за нуль.","Ці числа завеликі для надійного розрахунку. Використовуйте менші значення.","Мова"],
+"ko":["\"{label}\"에 유효한 숫자를 입력하세요.","\"{label}\"은(는) 최소 {min} 이상이어야 합니다.","\"{label}\"은(는) 최대 {max} 이하여야 합니다.","판매 가격이 단위당 변동비보다 높아야 합니다. 그렇지 않으면 손익분기점에 도달할 수 없습니다.","인분 수는 0보다 커야 합니다.","숫자가 너무 커서 정확히 계산할 수 없습니다. 더 작은 값을 사용하세요.","언어"],
+"vi":["Vui lòng nhập số hợp lệ cho \"{label}\".","\"{label}\" phải ít nhất là {min}.","\"{label}\" tối đa là {max}.","Giá bán phải cao hơn chi phí biến đổi mỗi đơn vị, nếu không sẽ không thể hòa vốn.","Số phần phải lớn hơn 0.","Những con số này quá lớn để tính chính xác. Vui lòng dùng giá trị nhỏ hơn.","Ngôn ngữ"],
+"th":["กรุณาใส่ตัวเลขที่ถูกต้องสำหรับ \"{label}\"","\"{label}\" ต้องมีค่าอย่างน้อย {min}","\"{label}\" ต้องมีค่าไม่เกิน {max}","ราคาขายต้องสูงกว่าต้นทุนผันแปรต่อหน่วย มิฉะนั้นจะไม่สามารถคุ้มทุนได้","จำนวนส่วนต้องมากกว่า 0","ตัวเลขเหล่านี้ใหญ่เกินไปที่จะคำนวณได้อย่างแม่นยำ กรุณาใช้ค่าที่เล็กลง","ภาษา"],
+"ms":["Sila masukkan nombor yang sah untuk \"{label}\".","\"{label}\" mestilah sekurang-kurangnya {min}.","\"{label}\" mestilah tidak melebihi {max}.","Harga jualan mestilah lebih tinggi daripada kos berubah seunit, jika tidak titik pulang modal tidak dapat dicapai.","Bilangan hidangan mestilah lebih daripada sifar.","Nombor tersebut terlalu besar untuk dikira dengan tepat. Sila gunakan nilai yang lebih kecil.","Bahasa"],
 }
 
 def url(lang, slug):
@@ -52,7 +65,7 @@ def transform(src, lang, slug, d):
     s = re.sub(r'<script>window\.GBT_I18N=.*?</script>', '', s, flags=re.S)
     # html lang/dir
     s = re.sub(r'<html lang="en"( dir="rtl")?>',
-               '<html lang="' + lang + '"' + (' dir="rtl"' if lang == "ar" else '') + '>', s)
+               '<html lang="' + lang + '"' + (' dir="rtl"' if lang in RTL_LANGS else '') + '>', s)
     # canonical + og:url
     s = re.sub(r'(<link rel="canonical" href=")[^"]+(">)', rf'\g<1>{url(lang,slug)}\g<2>', s)
     s = re.sub(r'(<meta property="og:url" content=")[^"]+(">)', rf'\g<1>{url(lang,slug)}\g<2>', s)

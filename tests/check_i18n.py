@@ -2,7 +2,7 @@
 """QC multibahasa: halaman per bahasa, hreflang, canonical, selector, kebocoran Inggris."""
 import json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LANGS = ["en","id","es","pt","fr","de","ar","hi","ja","zh"]
+LANGS = ["en","id","es","pt","fr","de","ar","hi","ja","zh","it","nl","pl","tr","ru","uk","ko","vi","th","ms"]
 SLUGS = ["","tools/","profit-calculator/","profit-margin-calculator/","product-pricing-calculator/",
 "marketplace-fee-calculator/","business-expense-calculator/","food-cost-calculator/",
 "break-even-calculator/","about/","contact/","privacy-policy/","terms/"]
@@ -25,11 +25,11 @@ for lang in LANGS:
         canon = f"{DOMAIN}/" + (f"{lang}/" if lang!="en" else "") + slug
         if f'<link rel="canonical" href="{canon}">' not in s: errors.append(f"{lang}/{slug}: canonical")
         if 'id="lang-select"' not in s: errors.append(f"{lang}/{slug}: no selector")
-        if len(re.findall(r'<option value="(?:en|id|es|pt|fr|de|ar|hi|ja|zh)" data-url=', s)) != 10: errors.append(f"{lang}/{slug}: selector options")
+        if len(re.findall(r'<option value="[a-z]{2}" data-url=', s)) != len(LANGS): errors.append(f"{lang}/{slug}: selector options")
         if "noindex" in s: errors.append(f"{lang}/{slug}: noindex!")
 sitemap = (ROOT/"sitemap.xml").read_text()
-if sitemap.count("<url>") != 130: errors.append(f"sitemap urls {sitemap.count('<url>')} != 130")
-if sitemap.count('hreflang="x-default"') != 130: errors.append("sitemap x-default count")
+if sitemap.count("<url>") != 260: errors.append(f"sitemap urls {sitemap.count('<url>')} != 260")
+if sitemap.count('hreflang="x-default"') != 260: errors.append("sitemap x-default count")
 for e in errors[:40]: print("ERROR", e)
-print(f"Checked {len(LANGS)*len(SLUGS)} pages, sitemap 130 URLs, untranslated-long-strings per lang: {leaks}")
+print(f"Checked {len(LANGS)*len(SLUGS)} pages, sitemap 260 URLs, untranslated-long-strings per lang: {leaks}")
 sys.exit(1 if errors else 0)
