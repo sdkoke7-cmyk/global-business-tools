@@ -148,3 +148,8 @@ details,summary{min-height:44px}
 /* Currency selector (calculator pages) */
 .currency-picker{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-weight:600}
 .currency-picker select{padding:8px 6px;border:1px solid var(--border);border-radius:10px;background:#fff;font-size:1rem;font-weight:700;color:var(--ink);min-height:44px;min-width:64px;width:auto;max-width:100%;cursor:pointer;text-align:center}
+
+.currency-picker{flex-wrap:wrap}
+.currency-search{padding:8px 10px;border:1px solid var(--border);border-radius:10px;font-size:16px;min-height:44px;width:190px;max-width:100%}
+.lang-search{padding:8px 10px;border:1px solid var(--border);border-radius:10px;font-size:16px;min-height:44px;width:150px;max-width:60vw}
+@media(max-width:400px){.currency-search{width:150px}.lang-search{width:120px}}

@@ -318,3 +318,22 @@ mengizinkan. Tanpa bot/spam/traffic palsu/backlink berbayar.
 1. Login GSC berkala: pantau sitemap/indexing, minta indexing URL utama.
 2. Posting promosi manual dari akun sendiri (draft siap).
 3. Nanti, setelah trafik nyata: keputusan daftar AdSense + domain kustom.
+
+## Worldwide Internationalization (2026-12-29)
+- Mata uang ISO 4217: **162 mata uang aktif** yang didukung Intl.NumberFormat
+  (kode/simbol/nama Inggris/negara), pencarian negara/kode/nama, tertutup hanya
+  simbol, terbuka kode+simbol+nama, tersimpan, default bahasa, tanpa konversi kurs.
+- Bahasa: **20 bahasa selesai penuh** x 13 halaman = **260 halaman** (tambah
+  Italiano, Nederlands, Polski, Türkçe, Русский, Українська, 한국어, Tiếng Việt,
+  ไทย, Bahasa Melayu; 290 string/bahasa, 0 bocor), katalog ISO 639 dapat
+  diperluas di generator, pencarian bahasa nama asli/kode, fallback English,
+  Arab RTL. Negara/wilayah: website dapat diakses global tanpa pembatasan negara;
+  katalog mata uang mencakup negara/region pengguna 162 mata uang.
+- SEO: URL /<lang>/, hreflang 20 + x-default, canonical per bahasa, sitemap
+  260 URL, metadata diterjemahkan.
+- Periode 30 hari gratis 2026-12-29 s.d. 2027-01-28: tanpa iklan/AdSense/paywall,
+  FREE FIRST. Konten edukasi: penjelasan/contoh/FAQ orisinal sudah ada di tiap
+  kalkulator semua bahasa dan terhubung internal; halaman guides terpisah belum
+  ditambah agar tidak ada halaman tipis/duplikat sebelum indexing berjalan.
+- Tes: check_i18n 260/0 bocor, check_site 260, DOM 815 assertions (140 halaman
+  kalkulator, pencarian mata uang/bahasa), full_audit PASSED, calc lolos.
