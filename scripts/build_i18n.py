@@ -114,6 +114,8 @@ def transform(src, lang, slug, d):
     s = re.sub(r'<a class="logo" href="[^"]*">.*?</a>',
                lambda m: '<a class="logo" href="' + ('./' if slug == '' else '../') +
                          '">Global<span>Business</span>Tools</a>', s, count=1)
+    if lang not in ("en", "id"):
+        s = s.replace('href="guides/"', 'href="/guides/"')
     # language selector before nav toggle
     s = s.replace('<button class="nav-toggle"', selector(lang, slug) + '<button class="nav-toggle"', 1)
     # i18n messages before app.js
@@ -144,6 +146,11 @@ def main():
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(l,slug)}"/>' for l in LANGS)
             alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{url("en",slug)}"/>'
             entries.append(f"<url><loc>{url(lang,slug)}</loc><lastmod>2026-12-29</lastmod>{alts}</url>")
+    for gslug in ["", "pricing-and-marketplace-fees/", "food-cost-and-menu-pricing/", "profit-margin-and-break-even/"]:
+        for glang in ["en", "id"]:
+            galts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(l, "guides/" + gslug)}"/>' for l in ["en", "id"])
+            galts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{url("en", "guides/" + gslug)}"/>'
+            entries.append(f"<url><loc>{url(glang, 'guides/' + gslug)}</loc><lastmod>2026-12-29</lastmod>{galts}</url>")
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(entries) + "\n</urlset>\n")

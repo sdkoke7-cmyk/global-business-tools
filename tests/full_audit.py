@@ -238,13 +238,14 @@ sm = (ROOT/"sitemap.xml").read_text()
 root_el = ET.fromstring(sm)
 ns = {"s":"http://www.sitemaps.org/schemas/sitemap/0.9","x":"http://www.w3.org/1999/xhtml"}
 urls = root_el.findall("s:url", ns); counts["sitemap_urls"]=len(urls)
-if len(urls)!=260: err(f"sitemap urls {len(urls)}")
+if len(urls)!=268: err(f"sitemap urls {len(urls)}")
 locs = [u.find("s:loc",ns).text for u in urls]
-if len(set(locs))!=260: err("sitemap duplicate locs")
+if len(set(locs))!=268: err("sitemap duplicate locs")
 for u,loc in zip(urls,locs):
     if not loc.startswith(DOMAIN+"/"): err(f"sitemap loc not https domain {loc}")
     alts = u.findall("x:link", ns)
-    if len(alts)!=len(LANGS)+1: err(f"sitemap {loc}: alternates {len(alts)}")
+    want_alts = 3 if "/guides/" in loc else len(LANGS)+1
+    if len(alts)!=want_alts: err(f"sitemap {loc}: alternates {len(alts)}")
 robots = (ROOT/"robots.txt").read_text()
 if "Allow: /" not in robots or f"Sitemap: {DOMAIN}/sitemap.xml" not in robots: err("robots.txt wrong")
 if "Disallow: /" in robots: err("robots disallows all")
